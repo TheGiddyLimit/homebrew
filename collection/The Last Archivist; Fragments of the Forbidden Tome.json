@@ -280607,7 +280607,7 @@
 					"type": "entries",
 					"name": "Ink Beasts",
 					"entries": [
-						"Choose an animal appearance and a size from Tiny to your Maximum Size; use the Ink Beast stat block below. Its design's bearer is its controller. It is friendly to you, its controller, and your allies. It acts immediately after its controller on the same Initiative and obeys commands without an action. Otherwise, it protects its controller and itself. Command it verbally or telepathically within 120 feet."
+						"Choose an animal appearance and a size from Tiny to your Maximum Size; use the {@creature Ink Beast|FftForbiddenTome} stat block below. Its design's bearer is its controller. It is friendly to you, its controller, and your allies. It acts immediately after its controller on the same Initiative and obeys commands without an action. Otherwise, it protects its controller and itself. Command it verbally or telepathically within 120 feet."
 					]
 				},
 				{
@@ -280702,8 +280702,14 @@
 					"type": "entries",
 					"name": "Level 17 \u2014 Masterwork Canvas",
 					"entries": [
-						"Once on each of your turns, you can unfold any number of your designs without an action, within the shared active limit. Each Living Anatomy design can grant two different options instead of one, chosen when unfolded. Your structures can fit within a 60-foot Cube, and telepathic commands and Shared Senses reach your beasts anywhere on the same plane.",
-						"Ink Beast",
+						"Once on each of your turns, you can unfold any number of your designs without an action, within the shared active limit. Each Living Anatomy design can grant two different options instead of one, chosen when unfolded. Your structures can fit within a 60-foot Cube, and telepathic commands and Shared Senses reach your beasts anywhere on the same plane."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Ink Beast",
+					"entries": [
+						"Use the {@creature Ink Beast|FftForbiddenTome} stat block. These statistics apply from Character Level 1.",
 						"Tiny to Gargantuan Construct, chosen when manifested; your Maximum Size applies.",
 						"{@b Armor Class:} 13 + your Proficiency Bonus + your Ink Bonus {@b Hit Points:} 10 + five times your Character Level {@b Speed:} Determined by Form below {@b Initiative:} Immediately after its controller",
 						{
@@ -281613,6 +281619,94 @@
 					"descriptionEntriesChat": [
 						"Unfold one design within 5 feet; from level 5 unfold up to your Proficiency Bonus with the same Bonus Action. All bearers share the creator's active limit."
 					],
+					"img": "https://raw.githubusercontent.com/TheGiddyLimit/homebrew-img/main/img/FftForbiddenTome/optionalfeature/optionalfeature-the-ink-beneath-your-skin-de10786c.webp"
+				},
+				{
+					"foundryId": "2765dc47d0aa4398",
+					"name": "Manifest Ink Beast",
+					"type": "summon",
+					"activation": {
+						"type": "special",
+						"value": null,
+						"override": true,
+						"condition": "As part of Unfold Design or Masterwork Unfolding, manifest one prepared Ink Beast in unoccupied space within 5 feet of its bearer. Use the original creator's statistics and shared Active Designs limit. Recalling and unfolding again preserve damage and conditions. This does not cost another action."
+					},
+					"consumption": {
+						"spellSlot": false,
+						"targets": [],
+						"scaling": {
+							"allowed": false
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "5",
+						"override": true
+					},
+					"target": {
+						"affects": {
+							"type": "space",
+							"count": "1",
+							"choice": true
+						},
+						"template": {
+							"type": "",
+							"units": "ft"
+						},
+						"prompt": true,
+						"override": true
+					},
+					"duration": {
+						"value": "",
+						"units": "spec",
+						"concentration": false,
+						"override": true
+					},
+					"descriptionEntries": [
+						"As part of Unfold Design or Masterwork Unfolding, manifest one prepared Ink Beast in unoccupied space within 5 feet of its bearer. Use the original creator's statistics and shared Active Designs limit. Recalling and unfolding again preserve damage and conditions. This does not cost another action."
+					],
+					"descriptionEntriesChat": [
+						"As part of Unfold Design or Masterwork Unfolding, manifest one prepared Ink Beast in unoccupied space within 5 feet of its bearer. Use the original creator's statistics and shared Active Designs limit. Recalling and unfolding again preserve damage and conditions. This does not cost another action."
+					],
+					"bonuses": {
+						"ac": "@prof + floor(min(1, @details.level / 3)) + floor(min(1, @details.level / 9)) + floor(min(1, @details.level / 17))",
+						"hp": "5 * @details.level",
+						"hd": "",
+						"attackDamage": "",
+						"saveDamage": "",
+						"healing": ""
+					},
+					"match": {
+						"ability": "none",
+						"attacks": false,
+						"saves": false,
+						"proficiency": true
+					},
+					"creatureSizes": [
+						"tiny",
+						"sm",
+						"med",
+						"lg",
+						"huge",
+						"grg"
+					],
+					"creatureTypes": [
+						"construct"
+					],
+					"profiles": [
+						{
+							"name": "Ink Beast",
+							"uuid": "@creature[Ink Beast|FftForbiddenTome]",
+							"count": "1",
+							"level": {
+								"min": 1
+							}
+						}
+					],
+					"summon": {
+						"mode": "",
+						"prompt": true
+					},
 					"img": "https://raw.githubusercontent.com/TheGiddyLimit/homebrew-img/main/img/FftForbiddenTome/optionalfeature/optionalfeature-the-ink-beneath-your-skin-de10786c.webp"
 				},
 				{
@@ -339901,7 +339995,6 @@
 			"languages": [
 				"understands your commands; can't speak unless incorporated components allow it"
 			],
-			"cr": "24",
 			"pbNote": "+6",
 			"trait": [
 				{
@@ -376180,7 +376273,6 @@
 			"languages": [
 				"Languages known by its creator"
 			],
-			"cr": "0",
 			"trait": [
 				{
 					"name": "A Story Given Form",
@@ -376274,10 +376366,6 @@
 			"languages": [
 				"Understands the languages its creator speaks; communicates through its bond"
 			],
-			"cr": {
-				"cr": "0",
-				"xp": 0
-			},
 			"pbNote": "equals its creator's Proficiency Bonus",
 			"trait": [
 				{
@@ -376795,7 +376883,62 @@
 				{
 					"name": "Creator Statistics",
 					"entries": [
-						"Its ability scores are fixed as shown. Add your Proficiency Bonus to all its saving throws; Perception and Stealth each equal 2 + your Proficiency Bonus, and Passive Perception equals 12 + your Proficiency Bonus. Its size is chosen when manifested, within the Maximum Size allowed by The Ink Beneath Your Skin. Its design's bearer controls it; it acts immediately after that controller on the same Initiative and obeys without an action."
+						"Created by {@optfeature The Ink Beneath Your Skin|FftForbiddenTome}. Your refers to the original design creator, even when another bearer controls the beast. Recall preserves its damage and conditions; only retracing for 1 minute or the creator's Long Rest restores the design's Hit Points as described in Living Canvas.",
+						"Its ability scores are fixed as shown. Add your Proficiency Bonus to all its saving throws; Perception and Stealth each equal 2 + your Proficiency Bonus, and Passive Perception equals 12 + your Proficiency Bonus. Its size is chosen when manifested, within the Maximum Size allowed by The Ink Beneath Your Skin. Its design's bearer controls it; it acts immediately after that controller on the same Initiative and obeys without an action.",
+						{
+							"type": "table",
+							"caption": "Ink Beast Growth",
+							"colLabels": [
+								"Creator Level",
+								"Ink Bonus",
+								"Maximum Size",
+								"Ink Strikes per Attack Action"
+							],
+							"colStyles": [
+								"col-3",
+								"col-3",
+								"col-3",
+								"col-3"
+							],
+							"rows": [
+								[
+									"1\u20132",
+									"+0",
+									"Medium",
+									"1"
+								],
+								[
+									"3\u20134",
+									"+1",
+									"Medium",
+									"1"
+								],
+								[
+									"5\u20138",
+									"+1",
+									"Large",
+									"2"
+								],
+								[
+									"9\u201312",
+									"+2",
+									"Large",
+									"2"
+								],
+								[
+									"13\u201316",
+									"+2",
+									"Huge",
+									"2"
+								],
+								[
+									"17+",
+									"+3",
+									"Gargantuan",
+									"3"
+								]
+							]
+						}
 					]
 				},
 				{
@@ -464419,29 +464562,11 @@
 			"monsterSource": "FftForbiddenTome",
 			"system": {
 				"description": {
-					"chat": "Its ability scores are fixed as shown. Add your Proficiency Bonus to all its saving throws; Perception and Stealth each equal 2 + your Proficiency Bonus, and Passive Perception equals 12 + your Proficiency Bonus. Its size is chosen when manifested, within the Maximum Size allowed by The Ink Beneath Your Skin. Its design's bearer controls it; it acts immediately after that controller on the same Initiative and obeys without an action."
+					"chat": "Use the original creator's level, Proficiency Bonus and chosen Invocation Ability. Recall preserves damage and conditions. Act immediately after the design's bearer and obey without an action."
 				}
 			},
 			"activities": [],
-			"effects": [
-				{
-					"foundryId": "2eec0f31c54a5727",
-					"name": "Creator Proficiency",
-					"transfer": true,
-					"changes": [
-						{
-							"key": "system.attributes.prof",
-							"mode": "override",
-							"value": "2",
-							"priority": 20
-						}
-					],
-					"descriptionEntries": [
-						"Its ability scores are fixed as shown. Add your Proficiency Bonus to all its saving throws; Perception and Stealth each equal 2 + your Proficiency Bonus, and Passive Perception equals 12 + your Proficiency Bonus. Its size is chosen when manifested, within the Maximum Size allowed by The Ink Beneath Your Skin. Its design's bearer controls it; it acts immediately after that controller on the same Initiative and obeys without an action."
-					],
-					"img": "https://raw.githubusercontent.com/TheGiddyLimit/homebrew-img/main/img/FftForbiddenTome/monster/monster-ink-beast-582a5b06.webp"
-				}
-			],
+			"effects": [],
 			"img": "https://raw.githubusercontent.com/TheGiddyLimit/homebrew-img/main/img/FftForbiddenTome/monster/monster-ink-beast-582a5b06.webp"
 		},
 		{
@@ -464454,8 +464579,269 @@
 					"chat": "Choose when drawing the beast: Land (Speed 40 feet, Climb 30 feet), Sky (Speed 20 feet, Fly 40 feet), or Water (Speed 10 feet, Swim 40 feet). It can serve as a mount if its size and carrying capacity permit."
 				}
 			},
-			"activities": [],
-			"img": "https://raw.githubusercontent.com/TheGiddyLimit/homebrew-img/main/img/FftForbiddenTome/monster/monster-ink-beast-582a5b06.webp"
+			"activities": [
+				{
+					"foundryId": "7fb4ff9ddacd9f8e",
+					"name": "Set Land Form",
+					"type": "utility",
+					"activation": {
+						"type": "special",
+						"value": null,
+						"override": true,
+						"condition": "Use the Land form chosen when this design was drawn. Replace any previous Form effect. This does not allow changing a design without drawing or redrawing it."
+					},
+					"consumption": {
+						"spellSlot": false,
+						"targets": [],
+						"scaling": {
+							"allowed": false
+						}
+					},
+					"range": {
+						"units": "self",
+						"value": "",
+						"override": true
+					},
+					"target": {
+						"affects": {
+							"type": "self",
+							"count": "1",
+							"choice": false
+						},
+						"template": {
+							"type": "",
+							"units": "ft"
+						},
+						"prompt": false,
+						"override": true
+					},
+					"duration": {
+						"value": "",
+						"units": "spec",
+						"concentration": false,
+						"override": true
+					},
+					"descriptionEntries": [
+						"Use the Land form chosen when this design was drawn. Replace any previous Form effect. This does not allow changing a design without drawing or redrawing it."
+					],
+					"descriptionEntriesChat": [
+						"Use the Land form chosen when this design was drawn. Replace any previous Form effect. This does not allow changing a design without drawing or redrawing it."
+					],
+					"effects": [
+						{
+							"foundryId": "c063bcbfb3d5cc25"
+						}
+					]
+				},
+				{
+					"foundryId": "61f3f5a10e227e0e",
+					"name": "Set Sky Form",
+					"type": "utility",
+					"activation": {
+						"type": "special",
+						"value": null,
+						"override": true,
+						"condition": "Use the Sky form chosen when this design was drawn. Replace any previous Form effect. This does not allow changing a design without drawing or redrawing it."
+					},
+					"consumption": {
+						"spellSlot": false,
+						"targets": [],
+						"scaling": {
+							"allowed": false
+						}
+					},
+					"range": {
+						"units": "self",
+						"value": "",
+						"override": true
+					},
+					"target": {
+						"affects": {
+							"type": "self",
+							"count": "1",
+							"choice": false
+						},
+						"template": {
+							"type": "",
+							"units": "ft"
+						},
+						"prompt": false,
+						"override": true
+					},
+					"duration": {
+						"value": "",
+						"units": "spec",
+						"concentration": false,
+						"override": true
+					},
+					"descriptionEntries": [
+						"Use the Sky form chosen when this design was drawn. Replace any previous Form effect. This does not allow changing a design without drawing or redrawing it."
+					],
+					"descriptionEntriesChat": [
+						"Use the Sky form chosen when this design was drawn. Replace any previous Form effect. This does not allow changing a design without drawing or redrawing it."
+					],
+					"effects": [
+						{
+							"foundryId": "c3261d374955fafe"
+						}
+					]
+				},
+				{
+					"foundryId": "3093fa997468d21d",
+					"name": "Set Water Form",
+					"type": "utility",
+					"activation": {
+						"type": "special",
+						"value": null,
+						"override": true,
+						"condition": "Use the Water form chosen when this design was drawn. Replace any previous Form effect. This does not allow changing a design without drawing or redrawing it."
+					},
+					"consumption": {
+						"spellSlot": false,
+						"targets": [],
+						"scaling": {
+							"allowed": false
+						}
+					},
+					"range": {
+						"units": "self",
+						"value": "",
+						"override": true
+					},
+					"target": {
+						"affects": {
+							"type": "self",
+							"count": "1",
+							"choice": false
+						},
+						"template": {
+							"type": "",
+							"units": "ft"
+						},
+						"prompt": false,
+						"override": true
+					},
+					"duration": {
+						"value": "",
+						"units": "spec",
+						"concentration": false,
+						"override": true
+					},
+					"descriptionEntries": [
+						"Use the Water form chosen when this design was drawn. Replace any previous Form effect. This does not allow changing a design without drawing or redrawing it."
+					],
+					"descriptionEntriesChat": [
+						"Use the Water form chosen when this design was drawn. Replace any previous Form effect. This does not allow changing a design without drawing or redrawing it."
+					],
+					"effects": [
+						{
+							"foundryId": "3e05373b41188e0b"
+						}
+					]
+				}
+			],
+			"img": "https://raw.githubusercontent.com/TheGiddyLimit/homebrew-img/main/img/FftForbiddenTome/monster/monster-ink-beast-582a5b06.webp",
+			"effects": [
+				{
+					"foundryId": "c063bcbfb3d5cc25",
+					"name": "Land Form",
+					"descriptionEntries": [
+						"Use the Land form chosen when this design was drawn. Replace any previous Form effect. This does not allow changing a design without drawing or redrawing it."
+					],
+					"changes": [
+						{
+							"key": "system.attributes.movement.walk",
+							"value": "40",
+							"mode": "override",
+							"priority": 20
+						},
+						{
+							"key": "system.attributes.movement.climb",
+							"value": "30",
+							"mode": "override",
+							"priority": 20
+						},
+						{
+							"key": "system.attributes.movement.fly",
+							"value": "0",
+							"mode": "override",
+							"priority": 20
+						},
+						{
+							"key": "system.attributes.movement.swim",
+							"value": "0",
+							"mode": "override",
+							"priority": 20
+						}
+					]
+				},
+				{
+					"foundryId": "c3261d374955fafe",
+					"name": "Sky Form",
+					"descriptionEntries": [
+						"Use the Sky form chosen when this design was drawn. Replace any previous Form effect. This does not allow changing a design without drawing or redrawing it."
+					],
+					"changes": [
+						{
+							"key": "system.attributes.movement.walk",
+							"value": "20",
+							"mode": "override",
+							"priority": 20
+						},
+						{
+							"key": "system.attributes.movement.climb",
+							"value": "0",
+							"mode": "override",
+							"priority": 20
+						},
+						{
+							"key": "system.attributes.movement.fly",
+							"value": "40",
+							"mode": "override",
+							"priority": 20
+						},
+						{
+							"key": "system.attributes.movement.swim",
+							"value": "0",
+							"mode": "override",
+							"priority": 20
+						}
+					]
+				},
+				{
+					"foundryId": "3e05373b41188e0b",
+					"name": "Water Form",
+					"descriptionEntries": [
+						"Use the Water form chosen when this design was drawn. Replace any previous Form effect. This does not allow changing a design without drawing or redrawing it."
+					],
+					"changes": [
+						{
+							"key": "system.attributes.movement.walk",
+							"value": "10",
+							"mode": "override",
+							"priority": 20
+						},
+						{
+							"key": "system.attributes.movement.climb",
+							"value": "0",
+							"mode": "override",
+							"priority": 20
+						},
+						{
+							"key": "system.attributes.movement.fly",
+							"value": "0",
+							"mode": "override",
+							"priority": 20
+						},
+						{
+							"key": "system.attributes.movement.swim",
+							"value": "40",
+							"mode": "override",
+							"priority": 20
+						}
+					]
+				}
+			]
 		},
 		{
 			"name": "Living Ink",
@@ -482303,8 +482689,7 @@
 						}
 					},
 					"range": {
-						"units": "ft",
-						"value": "5",
+						"units": "self",
 						"override": true
 					},
 					"target": {
@@ -482326,7 +482711,13 @@
 					"descriptionEntriesChat": [
 						"From your Character Level 5, the beast makes two Ink Strikes when it takes the Attack action; from level 17, it makes three instead."
 					],
-					"img": "https://raw.githubusercontent.com/TheGiddyLimit/homebrew-img/main/img/FftForbiddenTome/monster/monster-ink-beast-582a5b06.webp"
+					"img": "https://raw.githubusercontent.com/TheGiddyLimit/homebrew-img/main/img/FftForbiddenTome/monster/monster-ink-beast-582a5b06.webp",
+					"roll": {
+						"formula": "1 + floor(min(1, @flags.dnd5e.summon.level / 5)) + floor(min(1, @flags.dnd5e.summon.level / 17))",
+						"name": "Ink Strikes",
+						"prompt": false,
+						"visible": true
+					}
 				}
 			],
 			"img": "https://raw.githubusercontent.com/TheGiddyLimit/homebrew-img/main/img/FftForbiddenTome/monster/monster-ink-beast-582a5b06.webp"
@@ -482440,7 +482831,7 @@
 					],
 					"attack": {
 						"ability": "none",
-						"bonus": "@prof + 0",
+						"bonus": "@prof + @flags.dnd5e.summon.mod + floor(min(1, @flags.dnd5e.summon.level / 3)) + floor(min(1, @flags.dnd5e.summon.level / 9)) + floor(min(1, @flags.dnd5e.summon.level / 17))",
 						"flat": true,
 						"type": {
 							"value": "melee",
@@ -482462,7 +482853,7 @@
 								],
 								"custom": {
 									"enabled": true,
-									"formula": "1d8 + @prof + 0"
+									"formula": "1d8 + @prof + floor(min(1, @flags.dnd5e.summon.level / 3)) + floor(min(1, @flags.dnd5e.summon.level / 9)) + floor(min(1, @flags.dnd5e.summon.level / 17))"
 								},
 								"scaling": {
 									"mode": "",
@@ -500576,11 +500967,11 @@
 				"attributes": {
 					"ac": {
 						"calc": "flat",
-						"flat": 15
+						"flat": 13
 					},
 					"hp": {
-						"value": 15,
-						"max": 15,
+						"value": 10,
+						"max": 10,
 						"formula": ""
 					}
 				},
@@ -500613,7 +501004,15 @@
 					}
 				}
 			},
-			"img": "https://raw.githubusercontent.com/TheGiddyLimit/homebrew-img/main/img/FftForbiddenTome/monster/monster-ink-beast-582a5b06.webp"
+			"img": "https://raw.githubusercontent.com/TheGiddyLimit/homebrew-img/main/img/FftForbiddenTome/monster/monster-ink-beast-582a5b06.webp",
+			"flags": {
+				"dnd5e": {
+					"summon": {
+						"level": 1,
+						"mod": 0
+					}
+				}
+			}
 		},
 		{
 			"name": "Divine Avatar",
