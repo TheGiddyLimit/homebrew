@@ -8,13 +8,13 @@
         "authors": [
           "The Blackthorn Company"
         ],
-        "version": "1.1.0",
+        "version": "1.2.0",
         "dateReleased": "2026-12-04",
         "url": "https://github.com/TheGiddyLimit/homebrew"
       }
     ],
     "dateAdded": 1796342400,
-    "dateLastModified": 1796597432,
+    "dateLastModified": 1796612417,
     "edition": "one"
   },
   "feat": [
@@ -13256,6 +13256,1110 @@
       "savingThrow": [
         "constitution"
       ]
+    },
+    {
+      "name": "Crooked Shot",
+      "source": "BlackthornCompany",
+      "level": 1,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "bonus"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "touch"
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "the weapon to be enchanted"
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "minute",
+            "amount": 1
+          }
+        }
+      ],
+      "entries": [
+        "Touch one Ranged weapon or a weapon with the Thrown property. For the duration, on every ranged attack made with that weapon, the attacker can bend the projectile's or thrown weapon's flight once through a point they can see, then toward a target whose location they know. It follows two straight segments and can't pass through solid obstacles.",
+        "Count the entire flight path for the weapon's range, including long-range penalties. Determine the target's Cover from the bend instead of the attacker. Attacking a target the attacker can't see still imposes Disadvantage.",
+        "Each ranged attack made with the weapon deals an extra {@dice 1d6} Piercing damage on a hit."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "You can touch and enchant one additional eligible weapon for each spell slot level above 1. Each weapon is affected separately."
+          ]
+        }
+      ],
+      "classes": {
+        "fromClassList": [
+          {
+            "name": "Ranger",
+            "source": "XPHB"
+          },
+          {
+            "name": "Sorcerer",
+            "source": "XPHB"
+          },
+          {
+            "name": "Wizard",
+            "source": "XPHB"
+          }
+        ]
+      },
+      "foundryActivities": [
+        {
+          "foundryId": "3336e68b9453f95c",
+          "name": "Cast Crooked Shot",
+          "type": "utility",
+          "activation": {
+            "type": "bonus",
+            "value": 1,
+            "override": true,
+            "condition": ""
+          },
+          "consumption": {
+            "spellSlot": true,
+            "targets": [],
+            "scaling": {
+              "allowed": true
+            }
+          },
+          "range": {
+            "units": "touch",
+            "override": true
+          },
+          "target": {
+            "affects": {
+              "type": "object",
+              "count": "1 + @scaling.increase",
+              "choice": true
+            },
+            "template": {
+              "type": "",
+              "units": "ft"
+            },
+            "prompt": true,
+            "override": true
+          },
+          "duration": {
+            "value": "1",
+            "units": "minute",
+            "concentration": false,
+            "override": true
+          },
+          "descriptionEntries": [
+            "For 1 minute, enchant one Ranged or Thrown weapon per casting level. Every ranged attack with it can bend once through a visible point toward a known target location; every ranged hit adds {@dice 1d6} Piercing."
+          ],
+          "descriptionEntriesChat": [
+            "For 1 minute, enchant one Ranged or Thrown weapon per casting level. Every ranged attack with it can bend once through a visible point toward a known target location; every ranged hit adds {@dice 1d6} Piercing."
+          ]
+        },
+        {
+          "foundryId": "973d2ed4a9ad83dc",
+          "name": "Enchant Weapon",
+          "type": "enchant",
+          "activation": {
+            "type": "special",
+            "value": null,
+            "override": true,
+            "condition": "Enchant one eligible weapon as part of the casting already paid for. Respect the total weapon allowance. Its ranged attacks gain Crooked Shot for 1 minute; melee attacks do not."
+          },
+          "consumption": {
+            "spellSlot": false,
+            "targets": [],
+            "scaling": {
+              "allowed": false
+            }
+          },
+          "range": {
+            "units": "touch",
+            "override": true
+          },
+          "target": {
+            "affects": {
+              "type": "object",
+              "count": "1",
+              "choice": true
+            },
+            "template": {
+              "type": "",
+              "units": "ft"
+            },
+            "prompt": true,
+            "override": true
+          },
+          "duration": {
+            "value": "1",
+            "units": "minute",
+            "concentration": false,
+            "override": true
+          },
+          "descriptionEntries": [
+            "Enchant one eligible weapon as part of the casting already paid for. Respect the total weapon allowance. Its ranged attacks gain Crooked Shot for 1 minute; melee attacks do not."
+          ],
+          "descriptionEntriesChat": [
+            "Enchant one eligible weapon as part of the casting already paid for. Respect the total weapon allowance. Its ranged attacks gain Crooked Shot for 1 minute; melee attacks do not."
+          ],
+          "enchant": {},
+          "restrictions": {
+            "allowMagical": true,
+            "type": "weapon",
+            "categories": [],
+            "properties": []
+          },
+          "effects": [
+            {
+              "foundryId": "a367a9879382acd5",
+              "onSave": false,
+              "riders": {
+                "activity": [
+                  {
+                    "foundryId": "2f0e7454cfcc1147"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "foundryId": "2f0e7454cfcc1147",
+          "name": "Crooked Shot Damage",
+          "type": "damage",
+          "activation": {
+            "type": "special",
+            "value": null,
+            "override": true,
+            "condition": "After any ranged hit with the enchanted weapon, add 1d6 Piercing damage as part of that hit. On a Critical Hit, double this die normally. The enchantment remains until its duration ends."
+          },
+          "consumption": {
+            "spellSlot": false,
+            "targets": [],
+            "scaling": {
+              "allowed": false
+            }
+          },
+          "range": {
+            "units": "spec",
+            "value": "",
+            "override": true
+          },
+          "target": {
+            "affects": {
+              "type": "creature",
+              "count": "1",
+              "choice": true
+            },
+            "template": {
+              "type": "",
+              "units": "ft"
+            },
+            "prompt": true,
+            "override": true
+          },
+          "duration": {
+            "value": "",
+            "units": "inst",
+            "concentration": false,
+            "override": true
+          },
+          "descriptionEntries": [
+            "After any ranged hit with the enchanted weapon, add {@dice 1d6} Piercing damage as part of that hit. On a Critical Hit, double this die normally. The enchantment remains until its duration ends."
+          ],
+          "descriptionEntriesChat": [
+            "After any ranged hit with the enchanted weapon, add {@dice 1d6} Piercing damage as part of that hit. On a Critical Hit, double this die normally. The enchantment remains until its duration ends."
+          ],
+          "damage": {
+            "parts": [
+              {
+                "number": 1,
+                "denomination": 6,
+                "bonus": "",
+                "types": [
+                  "piercing"
+                ],
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "scaling": {
+                  "mode": "",
+                  "number": 0,
+                  "formula": ""
+                }
+              }
+            ],
+            "onSave": "none",
+            "critical": {
+              "allow": true,
+              "bonus": ""
+            }
+          }
+        }
+      ],
+      "foundrySystem": {
+        "description": {
+          "chat": "For 1 minute, every ranged attack with an enchanted Ranged or Thrown weapon can bend once through a visible point, and every ranged hit adds 1d6 Piercing. Full path length, final-segment Cover, and unseen-target Disadvantage apply. Each higher slot enchants one additional weapon."
+        }
+      },
+      "foundryEffects": [
+        {
+          "foundryId": "a367a9879382acd5",
+          "name": "Crooked Shot",
+          "descriptionEntries": [
+            "For 1 minute, every ranged attack with this weapon can bend once through a visible point. Count the entire route for range, determine Cover from the bend, and retain unseen-target Disadvantage. Each ranged hit adds {@dice 1d6} Piercing."
+          ],
+          "duration": {
+            "seconds": 60
+          },
+          "type": "enchantment"
+        }
+      ],
+      "damageInflict": [
+        "piercing"
+      ]
+    },
+    {
+      "name": "Ratshape",
+      "source": "BlackthornCompany",
+      "level": 2,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "self"
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a rat's whisker"
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "hour",
+            "amount": 1
+          }
+        }
+      ],
+      "entries": [
+        "You transform into the rat form below. You retain your personality, current and maximum Hit Points, Hit Dice, Intelligence, Wisdom, Charisma, Proficiency Bonus, and proficiencies. Your other statistics and features are replaced by this form.",
+        "You understand your normal languages but can't speak, cast spells, or use equipment. You can maintain Concentration on a spell already cast. Your worn and carried equipment merges into your body and has no effect until you revert.",
+        {
+          "type": "table",
+          "caption": "Rat Form",
+          "colLabels": [
+            "Statistic",
+            "Value"
+          ],
+          "colStyles": [
+            "col-4",
+            "col-8"
+          ],
+          "rows": [
+            [
+              "Size and Type",
+              "Tiny Beast"
+            ],
+            [
+              "Armor Class",
+              "13"
+            ],
+            [
+              "Speed",
+              "30 feet, Climb 20 feet, Swim 20 feet"
+            ],
+            [
+              "Ability Scores",
+              "Strength 2, Dexterity 16, Constitution 10"
+            ],
+            [
+              "Senses",
+              "Darkvision 60 feet"
+            ]
+          ]
+        },
+        {
+          "type": "entries",
+          "name": "Keen Smell",
+          "entries": [
+            "You have Advantage on Wisdom (Perception) checks that rely on smell."
+          ]
+        },
+        {
+          "type": "entries",
+          "name": "Flexible Body",
+          "entries": [
+            "You can move through openings at least 1 inch wide without squeezing."
+          ]
+        },
+        {
+          "type": "entries",
+          "name": "Bite",
+          "entries": [
+            "Melee Attack Roll: your Proficiency Bonus + 3, reach 5 feet, one target. Hit: 1 Piercing damage."
+          ]
+        },
+        "The spell ends early if you use a Bonus Action to end it, drop to 0 Hit Points, or die. Reverting restores your original statistics and equipment without changing your current Hit Points or ending Conditions.",
+        {
+          "type": "entries",
+          "name": "Form Stat Block",
+          "entries": [
+            "Use the {@creature Rat Form|BlackthornCompany} stat block with the retained statistics specified above."
+          ]
+        }
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The duration increases by 1 hour for each spell slot level above 2."
+          ]
+        }
+      ],
+      "classes": {
+        "fromClassList": [
+          {
+            "name": "Druid",
+            "source": "XPHB"
+          },
+          {
+            "name": "Ranger",
+            "source": "XPHB"
+          },
+          {
+            "name": "Sorcerer",
+            "source": "XPHB"
+          },
+          {
+            "name": "Warlock",
+            "source": "XPHB"
+          },
+          {
+            "name": "Wizard",
+            "source": "XPHB"
+          }
+        ]
+      },
+      "foundryActivities": [
+        {
+          "foundryId": "7d174ac99cd77843",
+          "name": "Cast Ratshape",
+          "type": "utility",
+          "activation": {
+            "type": "action",
+            "value": 1,
+            "override": true,
+            "condition": ""
+          },
+          "consumption": {
+            "spellSlot": true,
+            "targets": [],
+            "scaling": {
+              "allowed": true
+            }
+          },
+          "range": {
+            "units": "self",
+            "override": true
+          },
+          "target": {
+            "affects": {
+              "type": "self",
+              "count": "",
+              "choice": false
+            },
+            "template": {
+              "type": "",
+              "units": "ft"
+            },
+            "prompt": false,
+            "override": true
+          },
+          "duration": {
+            "value": "1 + @scaling.increase",
+            "units": "hour",
+            "concentration": false,
+            "override": true
+          },
+          "descriptionEntries": [
+            "Become the Rat Form for 1 hour plus 1 hour per higher slot. Retain your current and maximum HP, Hit Dice, mental ability scores, PB and proficiencies. Equipment merges; you cannot speak or cast, but can keep existing Concentration."
+          ],
+          "descriptionEntriesChat": [
+            "Become the Rat Form for 1 hour plus 1 hour per higher slot. Retain your current and maximum HP, Hit Dice, mental ability scores, PB and proficiencies. Equipment merges; you cannot speak or cast, but can keep existing Concentration."
+          ],
+          "effects": [
+            {
+              "foundryId": "75e40fd0c245c916",
+              "onSave": false
+            }
+          ]
+        },
+        {
+          "foundryId": "3648371bf4b9d2c0",
+          "name": "Bite",
+          "type": "attack",
+          "activation": {
+            "type": "action",
+            "value": 1,
+            "override": true,
+            "condition": ""
+          },
+          "consumption": {
+            "spellSlot": false,
+            "targets": [],
+            "scaling": {
+              "allowed": false
+            }
+          },
+          "range": {
+            "units": "ft",
+            "value": "5",
+            "override": true
+          },
+          "target": {
+            "affects": {
+              "type": "creature",
+              "count": "1",
+              "choice": true
+            },
+            "template": {
+              "type": "",
+              "units": "ft"
+            },
+            "prompt": true,
+            "override": true
+          },
+          "duration": {
+            "value": "",
+            "units": "inst",
+            "concentration": false,
+            "override": true
+          },
+          "descriptionEntries": [
+            "While in Rat Form, make one Bite: attack PB + 3, reach 5 feet, one target; a hit deals 1 Piercing damage."
+          ],
+          "descriptionEntriesChat": [
+            "While in Rat Form, make one Bite: attack PB + 3, reach 5 feet, one target; a hit deals 1 Piercing damage."
+          ],
+          "attack": {
+            "ability": "none",
+            "bonus": "@prof + 3",
+            "flat": true,
+            "type": {
+              "value": "melee",
+              "classification": "weapon"
+            },
+            "critical": {
+              "threshold": 20
+            }
+          },
+          "damage": {
+            "includeBase": false,
+            "parts": [
+              {
+                "number": null,
+                "denomination": null,
+                "bonus": "",
+                "types": [
+                  "piercing"
+                ],
+                "custom": {
+                  "enabled": true,
+                  "formula": "1"
+                },
+                "scaling": {
+                  "mode": "",
+                  "number": 0,
+                  "formula": ""
+                }
+              }
+            ]
+          }
+        },
+        {
+          "foundryId": "265da534f5e73e39",
+          "name": "End Ratshape",
+          "type": "utility",
+          "activation": {
+            "type": "bonus",
+            "value": 1,
+            "override": true,
+            "condition": ""
+          },
+          "consumption": {
+            "spellSlot": false,
+            "targets": [],
+            "scaling": {
+              "allowed": false
+            }
+          },
+          "range": {
+            "units": "self",
+            "value": "",
+            "override": true
+          },
+          "target": {
+            "affects": {
+              "type": "self",
+              "count": "",
+              "choice": false
+            },
+            "template": {
+              "type": "",
+              "units": "ft"
+            },
+            "prompt": false,
+            "override": true
+          },
+          "duration": {
+            "value": "",
+            "units": "inst",
+            "concentration": false,
+            "override": true
+          },
+          "descriptionEntries": [
+            "End Ratshape. Restore original statistics and equipment while preserving current HP and Conditions. Dropping to 0 HP, dying or reaching the duration also ends the spell."
+          ],
+          "descriptionEntriesChat": [
+            "End Ratshape. Restore original statistics and equipment while preserving current HP and Conditions. Dropping to 0 HP, dying or reaching the duration also ends the spell."
+          ]
+        }
+      ],
+      "foundrySystem": {
+        "description": {
+          "chat": "Become a Tiny rat for 1 hour: AC 13, STR 2/DEX 16/CON 10, Walk 30/Climb 20/Swim 20, Darkvision 60, keen smell and one-inch openings. Keep original HP, mental scores, PB and proficiencies. Gear merges; no speech/casting. Bonus Action, 0 HP or death ends it without healing. Each higher slot adds 1 hour."
+        }
+      },
+      "foundryEffects": [
+        {
+          "foundryId": "75e40fd0c245c916",
+          "name": "Ratshape",
+          "descriptionEntries": [
+            "Use Rat Form statistics while retaining the caster statistics specified by the spell. Ends on Bonus Action dismissal, 0 HP, death or expiry. Reverting neither heals nor removes Conditions."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Seamlight",
+      "source": "BlackthornCompany",
+      "level": 1,
+      "school": "D",
+      "time": [
+        {
+          "number": 1,
+          "unit": "action"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "touch"
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a lit candle, torch, or lantern"
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "hour",
+            "amount": 1
+          }
+        }
+      ],
+      "entries": [
+        "Touch the light source used as this spell's Material component. When you cast the spell, and as a Magic action while holding the lit source thereafter, you can examine a surface you can see in its light within 10 feet of you. The examined area must fit within a 10-foot square.",
+        "The outlines of secret doors, movable panels, false bottoms, and concealed openings built into that surface glow visibly for 1 minute or until this spell ends. Anyone who can see the surface can see these outlines.",
+        "Ordinary construction, camouflage, and surface finishes don't prevent detection, but intervening objects and magical concealment do. The spell reveals only the outlines, not the contents, opening mechanisms, or whether a feature is trapped."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "Both the examination distance and the maximum square's side length increase by 10 feet for each spell slot level above 1."
+          ]
+        }
+      ],
+      "classes": {
+        "fromClassList": [
+          {
+            "name": "Artificer",
+            "source": "EFA"
+          },
+          {
+            "name": "Bard",
+            "source": "XPHB"
+          },
+          {
+            "name": "Ranger",
+            "source": "XPHB"
+          },
+          {
+            "name": "Warlock",
+            "source": "XPHB"
+          },
+          {
+            "name": "Wizard",
+            "source": "XPHB"
+          }
+        ]
+      },
+      "foundryActivities": [
+        {
+          "foundryId": "724f6cc56ade1bf0",
+          "name": "Enchant Light Source",
+          "type": "utility",
+          "activation": {
+            "type": "action",
+            "value": 1,
+            "override": true,
+            "condition": ""
+          },
+          "consumption": {
+            "spellSlot": true,
+            "targets": [],
+            "scaling": {
+              "allowed": true
+            }
+          },
+          "range": {
+            "units": "touch",
+            "override": true
+          },
+          "target": {
+            "affects": {
+              "type": "object",
+              "count": "1",
+              "choice": true
+            },
+            "template": {
+              "type": "",
+              "units": "ft"
+            },
+            "prompt": true,
+            "override": true
+          },
+          "duration": {
+            "value": "1",
+            "units": "hour",
+            "concentration": false,
+            "override": true
+          },
+          "descriptionEntries": [
+            "Touch a lit candle, torch or lantern. For 1 hour, examine an illuminated visible surface now and later as a Magic action while holding that source. Start with 10-foot examination distance and a 10-foot square; each higher slot adds 10 feet to both."
+          ],
+          "descriptionEntriesChat": [
+            "Touch a lit candle, torch or lantern. For 1 hour, examine an illuminated visible surface now and later as a Magic action while holding that source. Start with 10-foot examination distance and a 10-foot square; each higher slot adds 10 feet to both."
+          ]
+        },
+        {
+          "foundryId": "c2446d3e608d9a81",
+          "name": "Mark Light Source",
+          "type": "enchant",
+          "activation": {
+            "type": "special",
+            "value": null,
+            "override": true,
+            "condition": "Apply Seamlight to the actual candle, torch or lantern as part of the casting already paid for. Its normal light and fuel are unchanged."
+          },
+          "consumption": {
+            "spellSlot": false,
+            "targets": [],
+            "scaling": {
+              "allowed": false
+            }
+          },
+          "range": {
+            "units": "touch",
+            "override": true
+          },
+          "target": {
+            "affects": {
+              "type": "object",
+              "count": "1",
+              "choice": true
+            },
+            "template": {
+              "type": "",
+              "units": "ft"
+            },
+            "prompt": true,
+            "override": true
+          },
+          "duration": {
+            "value": "1",
+            "units": "hour",
+            "concentration": false,
+            "override": true
+          },
+          "descriptionEntries": [
+            "Apply Seamlight to the actual candle, torch or lantern as part of the casting already paid for. Its normal light and fuel are unchanged."
+          ],
+          "descriptionEntriesChat": [
+            "Apply Seamlight to the actual candle, torch or lantern as part of the casting already paid for. Its normal light and fuel are unchanged."
+          ],
+          "enchant": {},
+          "restrictions": {
+            "allowMagical": true,
+            "type": "",
+            "categories": [],
+            "properties": []
+          },
+          "effects": [
+            {
+              "foundryId": "7b6cd164b87491b7",
+              "onSave": false
+            }
+          ]
+        },
+        {
+          "foundryId": "1a9110160365fdce",
+          "name": "Initial Examination",
+          "type": "utility",
+          "activation": {
+            "type": "special",
+            "value": null,
+            "override": true,
+            "condition": "Examine one visible surface in the enchanted source's light within the allowed distance. Reveal the outlines of secret doors, panels, false bottoms and concealed openings for 1 minute, or until the spell ends. Intervening objects and magical concealment block detection; no contents, mechanism or trap diagnosis is revealed."
+          },
+          "consumption": {
+            "spellSlot": false,
+            "targets": [],
+            "scaling": {
+              "allowed": true
+            }
+          },
+          "range": {
+            "units": "ft",
+            "value": "10 + 10 * @scaling.increase",
+            "override": true
+          },
+          "target": {
+            "affects": {
+              "type": "space",
+              "count": "1",
+              "choice": true
+            },
+            "template": {
+              "type": "square",
+              "size": "10 + 10 * @scaling.increase",
+              "width": "10 + 10 * @scaling.increase",
+              "units": "ft",
+              "count": "1"
+            },
+            "prompt": true,
+            "override": true
+          },
+          "duration": {
+            "value": "1",
+            "units": "minute",
+            "concentration": false,
+            "override": true
+          },
+          "descriptionEntries": [
+            "Examine one visible surface in the enchanted source's light within the allowed distance. Reveal the outlines of secret doors, panels, false bottoms and concealed openings for 1 minute, or until the spell ends. Intervening objects and magical concealment block detection; no contents, mechanism or trap diagnosis is revealed."
+          ],
+          "descriptionEntriesChat": [
+            "Examine one visible surface in the enchanted source's light within the allowed distance. Reveal the outlines of secret doors, panels, false bottoms and concealed openings for 1 minute, or until the spell ends. Intervening objects and magical concealment block detection; no contents, mechanism or trap diagnosis is revealed."
+          ]
+        },
+        {
+          "foundryId": "06ff8c1d50d1631b",
+          "name": "Examine Surface",
+          "type": "utility",
+          "activation": {
+            "type": "action",
+            "value": 1,
+            "override": true,
+            "condition": ""
+          },
+          "consumption": {
+            "spellSlot": false,
+            "targets": [],
+            "scaling": {
+              "allowed": true
+            }
+          },
+          "range": {
+            "units": "ft",
+            "value": "10 + 10 * @scaling.increase",
+            "override": true
+          },
+          "target": {
+            "affects": {
+              "type": "space",
+              "count": "1",
+              "choice": true
+            },
+            "template": {
+              "type": "square",
+              "size": "10 + 10 * @scaling.increase",
+              "width": "10 + 10 * @scaling.increase",
+              "units": "ft",
+              "count": "1"
+            },
+            "prompt": true,
+            "override": true
+          },
+          "duration": {
+            "value": "1",
+            "units": "minute",
+            "concentration": false,
+            "override": true
+          },
+          "descriptionEntries": [
+            "Examine one visible surface in the enchanted source's light within the allowed distance. Reveal the outlines of secret doors, panels, false bottoms and concealed openings for 1 minute, or until the spell ends. Intervening objects and magical concealment block detection; no contents, mechanism or trap diagnosis is revealed."
+          ],
+          "descriptionEntriesChat": [
+            "Examine one visible surface in the enchanted source's light within the allowed distance. Reveal the outlines of secret doors, panels, false bottoms and concealed openings for 1 minute, or until the spell ends. Intervening objects and magical concealment block detection; no contents, mechanism or trap diagnosis is revealed."
+          ]
+        }
+      ],
+      "foundrySystem": {
+        "description": {
+          "chat": "For 1 hour, use a lit candle, torch or lantern to reveal concealed opening outlines on a visible illuminated surface. Examine once when casting and later as a Magic action while holding it. Base distance/square side: 10 feet; each higher slot adds 10. Outlines remain up to 1 minute; contents, mechanisms and traps are not identified."
+        }
+      },
+      "meta": {
+        "ritual": true
+      },
+      "foundryEffects": [
+        {
+          "foundryId": "7b6cd164b87491b7",
+          "name": "Seamlight",
+          "descriptionEntries": [
+            "The light source permits the caster to examine illuminated visible surfaces for concealed openings. The source must be held and lit for subsequent examinations."
+          ],
+          "duration": {
+            "seconds": 3600
+          },
+          "type": "enchantment"
+        }
+      ]
+    },
+    {
+      "name": "Oarsman's Rest",
+      "source": "BlackthornCompany",
+      "level": 2,
+      "school": "T",
+      "time": [
+        {
+          "number": 1,
+          "unit": "minute"
+        }
+      ],
+      "range": {
+        "type": "point",
+        "distance": {
+          "type": "touch"
+        }
+      },
+      "components": {
+        "v": true,
+        "s": true,
+        "m": "a miniature wooden oar"
+      },
+      "duration": [
+        {
+          "type": "timed",
+          "duration": {
+            "type": "hour",
+            "amount": 8
+          }
+        }
+      ],
+      "entries": [
+        "Touch one boat no more than 20 feet long and 10 feet wide that has at least two usable oars. For the duration, its oars row themselves, giving it a rowing Speed of 30 feet or its normal rowing Speed, whichever is higher.",
+        "One creature aboard must guide the boat's course, but no one needs to supply the rowing effort. In combat, the pilot can use a Bonus Action on its turn to steer and move the boat up to its rowing Speed. The boat can move this way only once per round.",
+        "The oars stop if no one is guiding the boat or fewer than two oars remain usable, though the boat can still drift. Normal carrying capacity, water currents, obstructions, and damage still apply."
+      ],
+      "entriesHigherLevel": [
+        {
+          "type": "entries",
+          "name": "Using a Higher-Level Spell Slot",
+          "entries": [
+            "The duration increases by 8 hours for each spell slot level above 2."
+          ]
+        }
+      ],
+      "classes": {
+        "fromClassList": [
+          {
+            "name": "Artificer",
+            "source": "EFA"
+          },
+          {
+            "name": "Bard",
+            "source": "XPHB"
+          },
+          {
+            "name": "Druid",
+            "source": "XPHB"
+          },
+          {
+            "name": "Ranger",
+            "source": "XPHB"
+          },
+          {
+            "name": "Wizard",
+            "source": "XPHB"
+          }
+        ]
+      },
+      "foundryActivities": [
+        {
+          "foundryId": "e65e93f15e94c0f5",
+          "name": "Animate Oars",
+          "type": "utility",
+          "activation": {
+            "type": "minute",
+            "value": 1,
+            "override": true,
+            "condition": ""
+          },
+          "consumption": {
+            "spellSlot": true,
+            "targets": [],
+            "scaling": {
+              "allowed": true
+            }
+          },
+          "range": {
+            "units": "touch",
+            "override": true
+          },
+          "target": {
+            "affects": {
+              "type": "object",
+              "count": "1",
+              "choice": true
+            },
+            "template": {
+              "type": "",
+              "units": "ft"
+            },
+            "prompt": true,
+            "override": true
+          },
+          "duration": {
+            "value": "8 * (1 + @scaling.increase)",
+            "units": "hour",
+            "concentration": false,
+            "override": true
+          },
+          "descriptionEntries": [
+            "For 8 hours plus 8 hours per higher slot, animate the usable oars of one boat no larger than 20 by 10 feet. Rowing Speed is at least 30 feet; one creature aboard must guide it."
+          ],
+          "descriptionEntriesChat": [
+            "For 8 hours plus 8 hours per higher slot, animate the usable oars of one boat no larger than 20 by 10 feet. Rowing Speed is at least 30 feet; one creature aboard must guide it."
+          ],
+          "effects": [
+            {
+              "foundryId": "333cd369e39ec749",
+              "onSave": false
+            }
+          ]
+        },
+        {
+          "foundryId": "beea3fa53dbaf04f",
+          "name": "Steer Boat",
+          "type": "utility",
+          "activation": {
+            "type": "bonus",
+            "value": 1,
+            "override": true,
+            "condition": ""
+          },
+          "consumption": {
+            "spellSlot": false,
+            "targets": [],
+            "scaling": {
+              "allowed": false
+            }
+          },
+          "range": {
+            "units": "spec",
+            "value": "",
+            "override": true
+          },
+          "target": {
+            "affects": {
+              "type": "object",
+              "count": "1",
+              "choice": true
+            },
+            "template": {
+              "type": "",
+              "units": "ft"
+            },
+            "prompt": true,
+            "override": true
+          },
+          "duration": {
+            "value": "",
+            "units": "inst",
+            "concentration": false,
+            "override": true
+          },
+          "descriptionEntries": [
+            "The pilot aboard uses a Bonus Action on its turn to steer and move the boat up to its rowing Speed. Only one such movement per round for this boat, even if the pilot changes. No slot or rowing effort is spent."
+          ],
+          "descriptionEntriesChat": [
+            "The pilot aboard uses a Bonus Action on its turn to steer and move the boat up to its rowing Speed. Only one such movement per round for this boat, even if the pilot changes. No slot or rowing effort is spent."
+          ]
+        }
+      ],
+      "foundrySystem": {
+        "description": {
+          "chat": "Animate a real boat's oars for 8 hours: boat at most 20 by 10 feet, at least two usable oars, and a pilot aboard. Rowing Speed is 30 feet or its normal value, whichever is higher. In combat the pilot uses a Bonus Action to move it, once per round per boat. Each higher slot adds 8 hours."
+        }
+      },
+      "meta": {
+        "ritual": true
+      },
+      "foundryEffects": [
+        {
+          "foundryId": "333cd369e39ec749",
+          "name": "Oarsman's Rest",
+          "descriptionEntries": [
+            "While a pilot guides the boat and at least two oars are usable, rowing Speed is 30 feet or normal rowing Speed, whichever is higher. Carrying capacity, currents, obstructions and damage remain unchanged."
+          ],
+          "changes": [
+            {
+              "key": "system.attributes.movement.swim",
+              "value": "30",
+              "mode": "upgrade",
+              "priority": 20
+            }
+          ]
+        }
+      ]
     }
   ],
   "monster": [
@@ -13400,6 +14504,81 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Rat Form",
+      "source": "BlackthornCompany",
+      "size": [
+        "T"
+      ],
+      "type": "beast",
+      "alignment": [
+        "A"
+      ],
+      "ac": [
+        13
+      ],
+      "hp": {
+        "special": "The caster's current and maximum Hit Points"
+      },
+      "speed": {
+        "walk": 30,
+        "climb": 20,
+        "swim": 20
+      },
+      "str": 2,
+      "dex": 16,
+      "con": 10,
+      "int": {
+        "special": "As the caster"
+      },
+      "wis": {
+        "special": "As the caster"
+      },
+      "cha": {
+        "special": "As the caster"
+      },
+      "senses": [
+        "darkvision 60 ft."
+      ],
+      "passive": "10 + the caster's Wisdom modifier, including retained Perception proficiency",
+      "languages": [
+        "understands the caster's languages but cannot speak"
+      ],
+      "trait": [
+        {
+          "name": "Retained Statistics",
+          "entries": [
+            "This is the form granted by {@spell Ratshape|BlackthornCompany}, not a separate creature. It retains the caster's personality, current and maximum Hit Points, Hit Dice, Intelligence, Wisdom, Charisma, Proficiency Bonus, and proficiencies. Other statistics and features are replaced by this form. Reverting restores original statistics and equipment without changing current HP or ending Conditions."
+          ]
+        },
+        {
+          "name": "Merged Equipment",
+          "entries": [
+            "The caster's worn and carried equipment merges into the form and has no effect. The form cannot speak, cast spells, or use equipment, but can maintain Concentration on a spell already cast."
+          ]
+        },
+        {
+          "name": "Keen Smell",
+          "entries": [
+            "The form has Advantage on Wisdom (Perception) checks that rely on smell."
+          ]
+        },
+        {
+          "name": "Flexible Body",
+          "entries": [
+            "The form can move through openings at least 1 inch wide without squeezing."
+          ]
+        }
+      ],
+      "action": [
+        {
+          "name": "Bite",
+          "entries": [
+            "{@atk mw} the caster's Proficiency Bonus + 3 to hit, reach 5 ft., one target. {@h}1 Piercing damage."
+          ]
+        }
+      ]
     }
   ],
   "foundryMonster": [
@@ -13472,6 +14651,69 @@
           }
         }
       }
+    },
+    {
+      "name": "Rat Form",
+      "source": "BlackthornCompany",
+      "system": {
+        "attributes": {
+          "ac": {
+            "calc": "flat",
+            "flat": 13
+          },
+          "hp": {
+            "value": 1,
+            "max": 1,
+            "formula": ""
+          },
+          "movement": {
+            "walk": 30,
+            "climb": 20,
+            "swim": 20,
+            "fly": 0,
+            "burrow": 0,
+            "units": "ft",
+            "hover": false
+          },
+          "senses": {
+            "darkvision": 60,
+            "blindsight": 0,
+            "tremorsense": 0,
+            "truesight": 0,
+            "units": "ft"
+          }
+        },
+        "abilities": {
+          "str": {
+            "value": 2
+          },
+          "dex": {
+            "value": 16
+          },
+          "con": {
+            "value": 10
+          },
+          "int": {
+            "value": 10
+          },
+          "wis": {
+            "value": 10
+          },
+          "cha": {
+            "value": 10
+          }
+        },
+        "traits": {
+          "size": "tiny"
+        },
+        "details": {
+          "type": {
+            "value": "beast",
+            "subtype": "",
+            "custom": ""
+          }
+        }
+      }
     }
   ],
   "foundryMonsterTrait": [
@@ -13535,6 +14777,97 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Retained Statistics",
+      "source": "BlackthornCompany",
+      "monsterName": "Rat Form",
+      "monsterSource": "BlackthornCompany",
+      "system": {
+        "description": {
+          "chat": "Retain the caster's current/max HP, Hit Dice, mental scores, PB and proficiencies. This is the caster's form, not an additional creature or HP pool."
+        }
+      },
+      "activities": [],
+      "effects": [
+        {
+          "foundryId": "530ff19dd343ffc4",
+          "name": "Retained Caster Statistics",
+          "disabled": true,
+          "transfer": true,
+          "descriptionEntries": [
+            "This form retains the caster's mental ability scores, Proficiency Bonus and maximum Hit Points."
+          ],
+          "changes": [
+            {
+              "key": "system.abilities.int.value",
+              "value": "10",
+              "mode": "override",
+              "priority": 20
+            },
+            {
+              "key": "system.abilities.wis.value",
+              "value": "10",
+              "mode": "override",
+              "priority": 20
+            },
+            {
+              "key": "system.abilities.cha.value",
+              "value": "10",
+              "mode": "override",
+              "priority": 20
+            },
+            {
+              "key": "system.attributes.prof",
+              "value": "2",
+              "mode": "override",
+              "priority": 20
+            },
+            {
+              "key": "system.attributes.hp.max",
+              "value": "1",
+              "mode": "override",
+              "priority": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Merged Equipment",
+      "source": "BlackthornCompany",
+      "monsterName": "Rat Form",
+      "monsterSource": "BlackthornCompany",
+      "system": {
+        "description": {
+          "chat": "The caster's worn and carried equipment merges into the form and has no effect. The form cannot speak, cast spells, or use equipment, but can maintain Concentration on a spell already cast."
+        }
+      },
+      "activities": []
+    },
+    {
+      "name": "Keen Smell",
+      "source": "BlackthornCompany",
+      "monsterName": "Rat Form",
+      "monsterSource": "BlackthornCompany",
+      "system": {
+        "description": {
+          "chat": "The form has Advantage on Wisdom (Perception) checks that rely on smell."
+        }
+      },
+      "activities": []
+    },
+    {
+      "name": "Flexible Body",
+      "source": "BlackthornCompany",
+      "monsterName": "Rat Form",
+      "monsterSource": "BlackthornCompany",
+      "system": {
+        "description": {
+          "chat": "The form can move through openings at least 1 inch wide without squeezing."
+        }
+      },
+      "activities": []
     }
   ],
   "foundryMonsterAction": [
@@ -13776,6 +15109,101 @@
           "descriptionEntries": [
             "A Large or smaller creature hit by Bite failed its Strength saving throw and is {@condition Prone|XPHB}."
           ]
+        }
+      ]
+    },
+    {
+      "name": "Bite",
+      "source": "BlackthornCompany",
+      "monsterName": "Rat Form",
+      "monsterSource": "BlackthornCompany",
+      "system": {
+        "description": {
+          "chat": "Bite: PB + 3 to hit, reach 5 feet, one target; hit 1 Piercing damage."
+        }
+      },
+      "activities": [
+        {
+          "foundryId": "4e72fe406e45709b",
+          "name": "Bite",
+          "type": "attack",
+          "activation": {
+            "type": "action",
+            "value": 1,
+            "override": true,
+            "condition": ""
+          },
+          "consumption": {
+            "spellSlot": false,
+            "targets": [],
+            "scaling": {
+              "allowed": false
+            }
+          },
+          "range": {
+            "units": "ft",
+            "value": "5",
+            "override": true
+          },
+          "target": {
+            "affects": {
+              "type": "creature",
+              "count": "1",
+              "choice": true
+            },
+            "template": {
+              "type": "",
+              "units": "ft"
+            },
+            "prompt": true,
+            "override": true
+          },
+          "duration": {
+            "value": "",
+            "units": "inst",
+            "concentration": false,
+            "override": true
+          },
+          "descriptionEntries": [
+            "While in Rat Form, make one Bite: attack PB + 3, reach 5 feet, one target; a hit deals 1 Piercing damage."
+          ],
+          "descriptionEntriesChat": [
+            "While in Rat Form, make one Bite: attack PB + 3, reach 5 feet, one target; a hit deals 1 Piercing damage."
+          ],
+          "attack": {
+            "ability": "none",
+            "bonus": "@prof + 3",
+            "flat": true,
+            "type": {
+              "value": "melee",
+              "classification": "weapon"
+            },
+            "critical": {
+              "threshold": 20
+            }
+          },
+          "damage": {
+            "includeBase": false,
+            "parts": [
+              {
+                "number": null,
+                "denomination": null,
+                "bonus": "",
+                "types": [
+                  "piercing"
+                ],
+                "custom": {
+                  "enabled": true,
+                  "formula": "1"
+                },
+                "scaling": {
+                  "mode": "",
+                  "number": 0,
+                  "formula": ""
+                }
+              }
+            ]
+          }
         }
       ]
     }
