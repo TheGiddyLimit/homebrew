@@ -129,10 +129,11 @@ An example homebrew file might contain the following information in it's `_meta`
         },
 
 
-        // some properties are removed by default (e.g. page) since they don't make sense on modified copies
-        // this can be used to override that behaviour
+        // some properties are removed by default (e.g. page, legendaryGroup) since they don't usually
+        // make sense on modified copies this can be used to override that behaviour
         "_preserve": {
-            "page": true
+            "page": true,
+            "legendaryGroup": true
         },
 
         // other properties, which depend on the data type (key of the array containing the object), e.g. ...
